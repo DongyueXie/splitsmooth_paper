@@ -1,0 +1,14 @@
+{
+ "mark": "h3k27me3",
+ "bin_bp": 100,
+ "eligible_windows": 25600,
+ "eligible_regions": 231,
+ "top_quartile_threshold": 604.0,
+ "exposure": {
+  "rep1": 11892114,
+  "rep2": 19447112
+ },
+ "n_units": 210,
+ "excluded_bins_autosomal": 1831507,
+ "total_bins_autosomal": 28750005
+}

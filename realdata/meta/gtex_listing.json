@@ -1,0 +1,338 @@
+[
+  {
+    "name": "Counts_20:57603732-57607422.txt.gz",
+    "path": "data/CoverageCounts/Counts_20:57603732-57607422.txt.gz",
+    "sha": "9732246be45e4787ef7c1de46347448e6b16a302",
+    "size": 237822,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/Counts_20:57603732-57607422.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/Counts_20:57603732-57607422.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/9732246be45e4787ef7c1de46347448e6b16a302",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/Counts_20%3A57603732-57607422.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/Counts_20:57603732-57607422.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/9732246be45e4787ef7c1de46347448e6b16a302",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/Counts_20:57603732-57607422.txt.gz"
+    }
+  },
+  {
+    "name": "EEF2_19:3976053-3985461.txt.gz",
+    "path": "data/CoverageCounts/EEF2_19:3976053-3985461.txt.gz",
+    "sha": "1573076bd789671508b67afd4ce1cb10624c1cc0",
+    "size": 1956457,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/EEF2_19:3976053-3985461.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/EEF2_19:3976053-3985461.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/1573076bd789671508b67afd4ce1cb10624c1cc0",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/EEF2_19%3A3976053-3985461.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/EEF2_19:3976053-3985461.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/1573076bd789671508b67afd4ce1cb10624c1cc0",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/EEF2_19:3976053-3985461.txt.gz"
+    }
+  },
+  {
+    "name": "FTH1_11:61731756-61735132.txt.gz",
+    "path": "data/CoverageCounts/FTH1_11:61731756-61735132.txt.gz",
+    "sha": "b828976247de367ee4e82a77eb734088398f885f",
+    "size": 949310,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/FTH1_11:61731756-61735132.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/FTH1_11:61731756-61735132.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/b828976247de367ee4e82a77eb734088398f885f",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/FTH1_11%3A61731756-61735132.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/FTH1_11:61731756-61735132.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/b828976247de367ee4e82a77eb734088398f885f",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/FTH1_11:61731756-61735132.txt.gz"
+    }
+  },
+  {
+    "name": "FTL_19:49468565-49470136.txt.gz",
+    "path": "data/CoverageCounts/FTL_19:49468565-49470136.txt.gz",
+    "sha": "38a8bf6a6ef69bb48ee2d958ae2a069f35c84e90",
+    "size": 620087,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/FTL_19:49468565-49470136.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/FTL_19:49468565-49470136.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/38a8bf6a6ef69bb48ee2d958ae2a069f35c84e90",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/FTL_19%3A49468565-49470136.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/FTL_19:49468565-49470136.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/38a8bf6a6ef69bb48ee2d958ae2a069f35c84e90",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/FTL_19:49468565-49470136.txt.gz"
+    }
+  },
+  {
+    "name": "GPX3_5:150399998-150408554.txt.gz",
+    "path": "data/CoverageCounts/GPX3_5:150399998-150408554.txt.gz",
+    "sha": "8c99ddc0d784f8d8b2ac16fc2b22da2074683b30",
+    "size": 2058589,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/GPX3_5:150399998-150408554.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/GPX3_5:150399998-150408554.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/8c99ddc0d784f8d8b2ac16fc2b22da2074683b30",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/GPX3_5%3A150399998-150408554.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/GPX3_5:150399998-150408554.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/8c99ddc0d784f8d8b2ac16fc2b22da2074683b30",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/GPX3_5:150399998-150408554.txt.gz"
+    }
+  },
+  {
+    "name": "HSP90AB1_6:44214694-44221625.txt.gz",
+    "path": "data/CoverageCounts/HSP90AB1_6:44214694-44221625.txt.gz",
+    "sha": "e89c1a35c8cd02dfb106eacf083c026aa0ae3f4e",
+    "size": 1375660,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/HSP90AB1_6:44214694-44221625.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/HSP90AB1_6:44214694-44221625.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/e89c1a35c8cd02dfb106eacf083c026aa0ae3f4e",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/HSP90AB1_6%3A44214694-44221625.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/HSP90AB1_6:44214694-44221625.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/e89c1a35c8cd02dfb106eacf083c026aa0ae3f4e",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/HSP90AB1_6:44214694-44221625.txt.gz"
+    }
+  },
+  {
+    "name": "OAZ1_19:2269519-2273487.txt.gz",
+    "path": "data/CoverageCounts/OAZ1_19:2269519-2273487.txt.gz",
+    "sha": "4dcde416e3c54b552f93a4c807fb98db8d9091fa",
+    "size": 814565,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/OAZ1_19:2269519-2273487.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/OAZ1_19:2269519-2273487.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/4dcde416e3c54b552f93a4c807fb98db8d9091fa",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/OAZ1_19%3A2269519-2273487.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/OAZ1_19:2269519-2273487.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/4dcde416e3c54b552f93a4c807fb98db8d9091fa",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/OAZ1_19:2269519-2273487.txt.gz"
+    }
+  },
+  {
+    "name": "PSAP_10:73576054-73611082.txt.gz",
+    "path": "data/CoverageCounts/PSAP_10:73576054-73611082.txt.gz",
+    "sha": "5f90e374e7cfa46a7a6de78ba3c17838650d941c",
+    "size": 2300029,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/PSAP_10:73576054-73611082.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/PSAP_10:73576054-73611082.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/5f90e374e7cfa46a7a6de78ba3c17838650d941c",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/PSAP_10%3A73576054-73611082.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/PSAP_10:73576054-73611082.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/5f90e374e7cfa46a7a6de78ba3c17838650d941c",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/PSAP_10:73576054-73611082.txt.gz"
+    }
+  },
+  {
+    "name": "RPL19_17:37356535-37360980.txt.gz",
+    "path": "data/CoverageCounts/RPL19_17:37356535-37360980.txt.gz",
+    "sha": "20a5c7cf497d5cd53c0494bda01af2139740a48f",
+    "size": 667938,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPL19_17:37356535-37360980.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL19_17:37356535-37360980.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/20a5c7cf497d5cd53c0494bda01af2139740a48f",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL19_17%3A37356535-37360980.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPL19_17:37356535-37360980.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/20a5c7cf497d5cd53c0494bda01af2139740a48f",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL19_17:37356535-37360980.txt.gz"
+    }
+  },
+  {
+    "name": "RPL24_3:101399933-101405563.txt.gz",
+    "path": "data/CoverageCounts/RPL24_3:101399933-101405563.txt.gz",
+    "sha": "bc4c37bf1f912cba072fd377b26cbf8cd139d5cb",
+    "size": 524368,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPL24_3:101399933-101405563.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL24_3:101399933-101405563.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/bc4c37bf1f912cba072fd377b26cbf8cd139d5cb",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL24_3%3A101399933-101405563.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPL24_3:101399933-101405563.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/bc4c37bf1f912cba072fd377b26cbf8cd139d5cb",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL24_3:101399933-101405563.txt.gz"
+    }
+  },
+  {
+    "name": "RPL5_1:93297593-93307481.txt.gz",
+    "path": "data/CoverageCounts/RPL5_1:93297593-93307481.txt.gz",
+    "sha": "fac500de122e5faf35415f83a31a66e59ba2204f",
+    "size": 1364124,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPL5_1:93297593-93307481.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL5_1:93297593-93307481.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/fac500de122e5faf35415f83a31a66e59ba2204f",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL5_1%3A93297593-93307481.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPL5_1:93297593-93307481.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/fac500de122e5faf35415f83a31a66e59ba2204f",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL5_1:93297593-93307481.txt.gz"
+    }
+  },
+  {
+    "name": "RPL8_8:146015153-146017805.txt.gz",
+    "path": "data/CoverageCounts/RPL8_8:146015153-146017805.txt.gz",
+    "sha": "f1534b6550d82e31be74d03991c8e68ee6d8cee4",
+    "size": 612971,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPL8_8:146015153-146017805.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL8_8:146015153-146017805.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/f1534b6550d82e31be74d03991c8e68ee6d8cee4",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL8_8%3A146015153-146017805.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPL8_8:146015153-146017805.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/f1534b6550d82e31be74d03991c8e68ee6d8cee4",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPL8_8:146015153-146017805.txt.gz"
+    }
+  },
+  {
+    "name": "RPLP1_15:69745158-69747884.txt.gz",
+    "path": "data/CoverageCounts/RPLP1_15:69745158-69747884.txt.gz",
+    "sha": "1c9076c76e199464ddd37fcb6c4640db91e49b1e",
+    "size": 557605,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPLP1_15:69745158-69747884.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPLP1_15:69745158-69747884.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/1c9076c76e199464ddd37fcb6c4640db91e49b1e",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPLP1_15%3A69745158-69747884.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPLP1_15:69745158-69747884.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/1c9076c76e199464ddd37fcb6c4640db91e49b1e",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPLP1_15:69745158-69747884.txt.gz"
+    }
+  },
+  {
+    "name": "RPLP2_11:809935-812876.txt.gz",
+    "path": "data/CoverageCounts/RPLP2_11:809935-812876.txt.gz",
+    "sha": "d94323bfe1bcd5631a668dffd542ebf27759c076",
+    "size": 550037,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPLP2_11:809935-812876.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPLP2_11:809935-812876.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/d94323bfe1bcd5631a668dffd542ebf27759c076",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPLP2_11%3A809935-812876.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPLP2_11:809935-812876.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/d94323bfe1bcd5631a668dffd542ebf27759c076",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPLP2_11:809935-812876.txt.gz"
+    }
+  },
+  {
+    "name": "RPS11_19:49999621-50002969.txt.gz",
+    "path": "data/CoverageCounts/RPS11_19:49999621-50002969.txt.gz",
+    "sha": "80b656444d1db401be1c424da65ac338a4a1f94a",
+    "size": 620140,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS11_19:49999621-50002969.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS11_19:49999621-50002969.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/80b656444d1db401be1c424da65ac338a4a1f94a",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS11_19%3A49999621-50002969.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS11_19:49999621-50002969.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/80b656444d1db401be1c424da65ac338a4a1f94a",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS11_19:49999621-50002969.txt.gz"
+    }
+  },
+  {
+    "name": "RPS12_6:133135707-133138703.txt.gz",
+    "path": "data/CoverageCounts/RPS12_6:133135707-133138703.txt.gz",
+    "sha": "f571458dcec879fd38da6f62cae9512e0e9d4e65",
+    "size": 490633,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS12_6:133135707-133138703.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS12_6:133135707-133138703.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/f571458dcec879fd38da6f62cae9512e0e9d4e65",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS12_6%3A133135707-133138703.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS12_6:133135707-133138703.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/f571458dcec879fd38da6f62cae9512e0e9d4e65",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS12_6:133135707-133138703.txt.gz"
+    }
+  },
+  {
+    "name": "RPS13_11:17095938-17099220.txt.gz",
+    "path": "data/CoverageCounts/RPS13_11:17095938-17099220.txt.gz",
+    "sha": "c2091641f181e0d8294d26ca4fae29d5882a510e",
+    "size": 544150,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS13_11:17095938-17099220.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS13_11:17095938-17099220.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/c2091641f181e0d8294d26ca4fae29d5882a510e",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS13_11%3A17095938-17099220.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS13_11:17095938-17099220.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/c2091641f181e0d8294d26ca4fae29d5882a510e",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS13_11:17095938-17099220.txt.gz"
+    }
+  },
+  {
+    "name": "RPS16_19:39923846-39926618.txt.gz",
+    "path": "data/CoverageCounts/RPS16_19:39923846-39926618.txt.gz",
+    "sha": "9b21358458e91dc23d65aa4efa6ded2fd2a792aa",
+    "size": 575031,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS16_19:39923846-39926618.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS16_19:39923846-39926618.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/9b21358458e91dc23d65aa4efa6ded2fd2a792aa",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS16_19%3A39923846-39926618.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS16_19:39923846-39926618.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/9b21358458e91dc23d65aa4efa6ded2fd2a792aa",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS16_19:39923846-39926618.txt.gz"
+    }
+  },
+  {
+    "name": "RPS18_6:33239851-33244281.txt.gz",
+    "path": "data/CoverageCounts/RPS18_6:33239851-33244281.txt.gz",
+    "sha": "8a6e790d020c504ed35affc8256a851e7c5fb893",
+    "size": 723241,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS18_6:33239851-33244281.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS18_6:33239851-33244281.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/8a6e790d020c504ed35affc8256a851e7c5fb893",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS18_6%3A33239851-33244281.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS18_6:33239851-33244281.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/8a6e790d020c504ed35affc8256a851e7c5fb893",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS18_6:33239851-33244281.txt.gz"
+    }
+  },
+  {
+    "name": "RPS27A_2:55459038-55462989.txt.gz",
+    "path": "data/CoverageCounts/RPS27A_2:55459038-55462989.txt.gz",
+    "sha": "7c0b43f34bfc446f6b1e5e91e98633fade2066be",
+    "size": 464192,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS27A_2:55459038-55462989.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS27A_2:55459038-55462989.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/7c0b43f34bfc446f6b1e5e91e98633fade2066be",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS27A_2%3A55459038-55462989.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/RPS27A_2:55459038-55462989.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/7c0b43f34bfc446f6b1e5e91e98633fade2066be",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/RPS27A_2:55459038-55462989.txt.gz"
+    }
+  },
+  {
+    "name": "UBC_12:125396191-125399587.txt.gz",
+    "path": "data/CoverageCounts/UBC_12:125396191-125399587.txt.gz",
+    "sha": "1480f51bfea23c9cbb1ba7e5110d026b553fa465",
+    "size": 1526259,
+    "url": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/UBC_12:125396191-125399587.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+    "html_url": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/UBC_12:125396191-125399587.txt.gz",
+    "git_url": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/1480f51bfea23c9cbb1ba7e5110d026b553fa465",
+    "download_url": "https://raw.githubusercontent.com/DongyueXie/gsmash/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/UBC_12%3A125396191-125399587.txt.gz",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/DongyueXie/gsmash/contents/data/CoverageCounts/UBC_12:125396191-125399587.txt.gz?ref=0b844a169a054f6079bd2b2e286cc818597d5fe4",
+      "git": "https://api.github.com/repos/DongyueXie/gsmash/git/blobs/1480f51bfea23c9cbb1ba7e5110d026b553fa465",
+      "html": "https://github.com/DongyueXie/gsmash/blob/0b844a169a054f6079bd2b2e286cc818597d5fe4/data/CoverageCounts/UBC_12:125396191-125399587.txt.gz"
+    }
+  }
+]

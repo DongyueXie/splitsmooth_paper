@@ -1,0 +1,1 @@
+{"mark": "ctcf", "bin_bp": 25, "eligible_windows": 104412, "eligible_regions": 1007, "top_quartile_threshold": 260.0, "exposure": {"rep1": 22179995, "rep2": 22761343}, "n_units": 210, "excluded_bins_autosomal": 7322994, "total_bins_autosomal": 115000049}

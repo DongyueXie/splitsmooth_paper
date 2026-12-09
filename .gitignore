@@ -1,0 +1,22 @@
+# Manuscript directory (kept locally, not pushed)
+paper/
+run_paper.sh
+
+# Regenerated large outputs and logs
+study/results/fits/
+study/results/progress.log
+study/results/run_info_*.rds
+realdata/raw/
+realdata/counts/
+realdata/fits/progress.log
+
+# R / Python / OS
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.Rproj
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
