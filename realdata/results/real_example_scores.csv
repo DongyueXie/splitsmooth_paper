@@ -1,0 +1,17 @@
+"unit_id","mark","scale","stratum","chrom","method","status","zero_train","seconds","sigma2_hat","deviance","mae8","total_ratio","scored_bins","test_total","pred_total"
+"ctcf_window_top_quartile_chr3_186803200","ctcf","window","top_quartile","chr3","split_haar_split","ok",FALSE,1.06,0.836118017125798,0.756125808430635,1.74083122924474,1.27929798193528,512,206,263.535384278667
+"ctcf_window_top_quartile_chr3_186803200","ctcf","window","top_quartile","chr3","split_sym8_split","ok",FALSE,1.08000000000001,0.644367207534751,0.767917486544212,1.97392384327622,1.30986394245788,512,206,269.831972146323
+"ctcf_window_top_quartile_chr3_186803200","ctcf","window","top_quartile","chr3","smash","ok",FALSE,0.409999999999997,NA,0.741877764692576,1.92805908676071,1.29349399537258,512,206,266.459763046752
+"ctcf_window_top_quartile_chr3_186803200","ctcf","window","top_quartile","chr3","vst","ok",FALSE,0.310000000000002,NA,0.744848788496328,1.950475933188,1.30242016324014,512,206,268.298553627469
+"ctcf_window_top_quartile_chr3_186803200","ctcf","window","top_quartile","chr3","lik_exp","ok",FALSE,1.83,1.17657969286072,0.8235682669006,2.077699364653,1.2492637227874,512,206,257.348326894205
+"ctcf_window_top_quartile_chr3_186803200","ctcf","window","top_quartile","chr3","two_step","ok",FALSE,2.06999999999999,NA,0.755387993126846,2.07493208438881,1.31630414542085,512,206,271.158653956695
+"ctcf_window_top_quartile_chr3_186803200","ctcf","window","top_quartile","chr3","nb_gam","ok",FALSE,0.200000000000003,NA,0.896531479211877,2.02988735027624,1.22747537403541,512,206,252.859927051294
+"ctcf_window_top_quartile_chr3_186803200","ctcf","window","top_quartile","chr3","adaptive_nb_gam","ok",FALSE,0.989999999999995,NA,0.806604884593267,1.90254431391395,1.26392634424598,512,206,260.368826914672
+"h3k27me3_window_top_quartile_chr19_31334400","h3k27me3","window","top_quartile","chr19","split_haar_split","ok",FALSE,0.99,0.577901656829664,1.58657396408674,5.55832109184489,1.65388709111728,512,434,717.7869975449
+"h3k27me3_window_top_quartile_chr19_31334400","h3k27me3","window","top_quartile","chr19","split_sym8_split","ok",FALSE,0.9,0.488314002837152,1.60083997730438,5.64949843574474,1.61371664231761,512,434,700.353022765844
+"h3k27me3_window_top_quartile_chr19_31334400","h3k27me3","window","top_quartile","chr19","smash","ok",FALSE,0.47,NA,1.67277610405927,5.77871492094476,1.61481223545849,512,434,700.828510188983
+"h3k27me3_window_top_quartile_chr19_31334400","h3k27me3","window","top_quartile","chr19","vst","ok",FALSE,0.36,NA,1.59181365549615,5.63433563446744,1.66512597872543,512,434,722.664674766837
+"h3k27me3_window_top_quartile_chr19_31334400","h3k27me3","window","top_quartile","chr19","lik_exp","ok",FALSE,1.7,0.654404777681795,1.61391151400733,5.72983234164697,1.69619283444151,512,434,736.147690147614
+"h3k27me3_window_top_quartile_chr19_31334400","h3k27me3","window","top_quartile","chr19","two_step","ok",FALSE,1.87,NA,1.70335126904203,5.8678998020499,1.59620474899857,512,434,692.752861065377
+"h3k27me3_window_top_quartile_chr19_31334400","h3k27me3","window","top_quartile","chr19","nb_gam","ok",FALSE,4.86,NA,1.64839819307442,5.8819699844505,1.59247399824557,512,434,691.133715238577
+"h3k27me3_window_top_quartile_chr19_31334400","h3k27me3","window","top_quartile","chr19","adaptive_nb_gam","ok",FALSE,48.11,NA,1.6334831507741,5.72582990467713,1.59076073333432,512,434,690.390158267095

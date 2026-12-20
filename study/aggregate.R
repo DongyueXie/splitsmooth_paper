@@ -13,8 +13,9 @@ res_dir <- if (is.na(j)) file.path(here, "results") else args[j + 1L]
 files <- list.files(file.path(res_dir, "fits"), pattern = "\\.rds$", full.names = TRUE)
 rows <- do.call(rbind, lapply(files, function(f) readRDS(f)$rows))
 if (!is.null(reps)) rows <- rows[rows$rep %in% reps, ]
-methods <- c("split_haar_split", "split_haar_collapsed", "split_sym8_split", "split_sym8_collapsed",
+methods <- c("split_haar_split", "split_sym8_split",
              "smash", "vst", "lik_exp", "two_step", "nb_gam", "adaptive_nb_gam")
+rows <- rows[rows$arm != "nb" & rows$method %in% methods, ]
 rows$method <- factor(rows$method, methods)
 out <- function(x, f) write.csv(x, file.path(res_dir, f), row.names = FALSE)
 out(rows, "simulation_metrics.csv")
@@ -43,12 +44,9 @@ summ$sigma2_hat[is.nan(summ$sigma2_hat)] <- NA
 out(summ, "simulation_summary.csv")
 
 # Paired differences (method A - method B) on shared finite datasets, within cell.
-split_m <- methods[1:4]; comp_m <- methods[5:10]
+split_m <- methods[1:2]; comp_m <- methods[3:8]
 pairs <- rbind(expand.grid(a = comp_m, b = split_m, stringsAsFactors = FALSE),
-               data.frame(a = c("split_sym8_split", "split_sym8_collapsed", "split_haar_collapsed",
-                                "split_sym8_collapsed"),
-                          b = c("split_haar_split", "split_haar_collapsed", "split_haar_split",
-                                "split_sym8_split")))
+               data.frame(a = "split_sym8_split", b = "split_haar_split", stringsAsFactors = FALSE))
 cells <- split(rows, rows[key], drop = TRUE)
 paired <- do.call(rbind, lapply(cells, function(g) {
   w <- tapply(ifelse(g$status == "ok", g$rmse, NA), list(g$dataset_id, g$method), mean)
@@ -63,7 +61,7 @@ paired <- do.call(rbind, lapply(cells, function(g) {
 }))
 out(paired, "simulation_paired_comparisons.csv")
 
-# sigma2: true vs estimated (PLN cells; NB "true" is the log-residual variance v).
+# sigma2: true vs estimated (PLN cells).
 s2 <- rows[rows$method %in% c(split_m, "lik_exp") & rows$status == "ok", ]
 s2sum <- do.call(rbind, lapply(split(s2, c(s2[key], list(s2$method)), drop = TRUE), function(g)
   data.frame(g[1, key], method = g$method[1], n_fits = nrow(g), true = g$noise[1],
@@ -78,9 +76,9 @@ for (dev in c("pdf", "png")) if (nrow(f1)) {
   if (dev == "pdf") pdf(file.path(res_dir, "figure1_accuracy_runtime.pdf"), width = 11, height = 7)
   else png(file.path(res_dir, "figure1_accuracy_runtime.png"), width = 11, height = 7, units = "in", res = 110)
   op <- par(mfrow = c(2, 3), mar = c(4, 4, 2.5, 1), oma = c(5, 0, 0, 0))
-  col <- c("#1b9e77", "#0b6e4f", "#d95f02", "#a6400a", "#7570b3", "#e7298a", "#66a61e",
+  col <- c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e",
            "#e6ab02", "#00a0c6", "#222222"); names(col) <- methods
-  pch <- c(16, 17, 16, 17, 15, 15, 15, 15, 18, 18); names(pch) <- methods
+  pch <- c(16, 17, 15, 15, 15, 15, 18, 18); names(pch) <- methods
   for (sh in c("sblocks", "cblocks", "heavi", "angles", "bursts", "spike")) {
     g <- f1[f1$shape == sh, ]
     if (!nrow(g)) next
@@ -90,7 +88,7 @@ for (dev in c("pdf", "png")) if (nrow(f1)) {
     segments(g$seconds, g$rmse_lo, g$seconds, g$rmse_hi, col = col[as.character(g$method)])
   }
   par(op); par(fig = c(0, 1, 0, 0.07), mar = c(0, 0, 0, 0), new = TRUE); plot.new()
-  legend("center", legend = methods, col = col, pch = pch, ncol = 5, bty = "n", cex = 0.9)
+  legend("center", legend = methods, col = col, pch = pch, ncol = 4, bty = "n", cex = 0.9)
   dev.off()
 }
 # Sequence-length arm: n = 1024 reuses main-grid reps 1-10 at C = 10, sigma2 = 0.5.
@@ -110,7 +108,7 @@ if (any(rows$arm == "length")) {
   out(len_sum, "length_summary.csv")
   ls_by_shape <- aggregate(rmse ~ n + shape + method, len[len$status == "ok", ], mean)
   out(ls_by_shape, "length_rmse_by_shape.csv")
-  col2 <- c("#1b9e77", "#0b6e4f", "#d95f02", "#a6400a", "#7570b3", "#e7298a", "#66a61e",
+  col2 <- c("#1b9e77", "#d95f02", "#7570b3", "#e7298a", "#66a61e",
             "#e6ab02", "#00a0c6", "#222222"); names(col2) <- methods
   for (dev in c("pdf", "png")) {
     if (dev == "pdf") pdf(file.path(res_dir, "figure2_length.pdf"), width = 11, height = 5)
@@ -128,8 +126,8 @@ if (any(rows$arm == "length")) {
       if (what == "seconds") abline(h = 600, lty = 3)
     }
     par(op); par(fig = c(0, 1, 0, 0.12), mar = c(0, 0, 0, 0), new = TRUE); plot.new()
-    legend("center", legend = c(methods, "incomplete (open)"), col = c(col2, "grey40"), lwd = c(rep(2, 10), NA),
-           pch = c(rep(NA, 10), 1), ncol = 6, bty = "n", cex = 0.8)
+    legend("center", legend = c(methods, "incomplete (open)"), col = c(col2, "grey40"), lwd = c(rep(2, 8), NA),
+           pch = c(rep(NA, 8), 1), ncol = 5, bty = "n", cex = 0.8)
     dev.off()
   }
 }

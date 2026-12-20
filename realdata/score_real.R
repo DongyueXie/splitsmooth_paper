@@ -6,9 +6,13 @@
 # excluding blacklisted/gap bins. Scores: Poisson deviance per scored bin, MAE of 8-bin
 # group totals, predicted/observed total ratio. All-zero training -> flat rate 1e-8 (flagged).
 # Outputs: results/real_unit_scores.csv, real_summary.csv, real_paired.csv, real_times.csv
-# Usage: Rscript score_real.R [--boot 2000]
+#          (or results/real_example_scores.csv when --units is given)
+# Usage: Rscript score_real.R [--boot 2000] [--units unit1,unit2]
 here <- dirname(normalizePath(sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[1])))
-args <- commandArgs(TRUE); i <- match("--boot", args); B <- if (is.na(i)) 2000L else as.integer(args[i + 1L])
+args <- commandArgs(TRUE)
+opt <- function(name, default) { i <- match(paste0("--", name), args); if (is.na(i)) default else args[i + 1L] }
+B <- as.integer(opt("boot", "2000"))
+only_units <- opt("units", NULL)
 dir.create(file.path(here, "results"), showWarnings = FALSE)
 read_expo <- function(mark) {
   txt <- paste(readLines(file.path(here, "units", paste0(mark, "_selection.json")), warn = FALSE), collapse = "")
@@ -16,11 +20,16 @@ read_expo <- function(mark) {
     rep2 = as.numeric(sub('.*"rep2": *([0-9.]+).*', "\\1", txt)))
 }
 dev_bin <- function(y, m) { m <- pmax(m, 1e-8); 2 * (ifelse(y > 0, y * log(y / m), 0) - y + m) }
-methods <- c("split_haar_split", "split_haar_collapsed", "split_sym8_split", "split_sym8_collapsed",
+methods <- c("split_haar_split", "split_sym8_split",
              "smash", "vst", "lik_exp", "two_step", "nb_gam", "adaptive_nb_gam")
-split_m <- methods[1:4]
+split_m <- methods[1:2]
 
 files <- list.files(file.path(here, "fits"), "\\.rds$", full.names = TRUE)
+if (!is.null(only_units)) {
+  keep_u <- paste0(strsplit(only_units, ",")[[1]], ".rds")
+  files <- files[basename(files) %in% keep_u]
+  stopifnot(length(files) > 0L)
+}
 ex_cache <- list()
 scores <- do.call(rbind, lapply(files, function(f) {
   x <- readRDS(f); n <- length(x$y_train); s <- read_expo(x$mark)
@@ -48,6 +57,12 @@ scores <- do.call(rbind, lapply(files, function(f) {
                pred_total = if (ok) sum(mt[score_idx]) else NA_real_, stringsAsFactors = FALSE)
   }))
 }))
+if (!is.null(only_units)) {
+  write.csv(scores, file.path(here, "results/real_example_scores.csv"), row.names = FALSE)
+  cat(sprintf("%d units, %d method fits; statuses: %s\n", length(files), nrow(scores),
+              paste(names(table(scores$status)), table(scores$status), collapse = ", ")))
+  quit(save = "no", status = 0L)
+}
 write.csv(scores, file.path(here, "results/real_unit_scores.csv"), row.names = FALSE)
 
 key <- c("mark", "scale", "stratum")

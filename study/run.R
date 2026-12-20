@@ -1,7 +1,7 @@
-# Study runner: generate each dataset once and fit all ten methods through
+# Study runner: generate each dataset once and fit all eight methods through
 # splitsmooth::fit_smoother, in a per-dataset random order, each fit in a forked
 # child with a time limit. One .rds per dataset (resumable).
-# Usage: Rscript run.R --arms main,nb --reps 1:50 --workers 12 [--timeout 600]
+# Usage: Rscript run.R --arms main --reps 1:50 --workers 12 [--timeout 600]
 #        Rscript run.R --arms length --reps 1:10 --workers 8 [--ns 256,512] [--out dir]
 # The length arm runs n by n in the design's order and applies the timeout rule:
 # a method that times out on each of the first three datasets at some n (rep 1 of
@@ -13,11 +13,11 @@ source(file.path(here, "R/generator.R")); source(file.path(here, "R/grid.R"))
 
 args <- commandArgs(TRUE)
 opt <- function(name, default) { i <- match(paste0("--", name), args); if (is.na(i)) default else args[i + 1L] }
-arms <- strsplit(opt("arms", "main,nb"), ",")[[1]]
+arms <- strsplit(opt("arms", "main"), ",")[[1]]
 reps <- eval(parse(text = opt("reps", "1:50")))
 workers <- as.integer(opt("workers", "12"))
 timeout <- as.numeric(opt("timeout", "600"))
-methods <- smoother_methods()
+methods <- setdiff(smoother_methods(), c("split_haar_collapsed", "split_sym8_collapsed"))
 
 out_dir <- opt("out", file.path(here, "results"))
 len_ns <- if (is.null(opt("ns", NULL))) unique(grid_length()$n) else as.integer(strsplit(opt("ns", ""), ",")[[1]])

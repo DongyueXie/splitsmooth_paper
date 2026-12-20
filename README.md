@@ -19,12 +19,12 @@ install_R_packages.R       installs the R packages used (see "Software")
 requirements.txt           Python packages for the ChIP-seq preprocessing
 splitsmooth_0.1.0.tar.gz   built R package tarball (source at github.com/DongyueXie/splitsmooth, tag v0.1.0)
 study/                     simulation study
-  R/generator.R            test signals and the Poisson-lognormal / NB generators
-  R/grid.R                 the three arms (main, NB, sequence length) and seeds
+  R/generator.R            test signals and the Poisson-lognormal generator
+  R/grid.R                 the two arms (main, sequence length) and seeds
   R/load_results.R         helpers to reload per-dataset fit files
-  run.R                    fits the ten methods to every dataset (resumable)
-  run_checkpoint.sh        main + NB arms, repetitions 1-50
-  run_main.sh              main + NB arms, repetitions 51-100
+  run.R                    fits the eight methods to every dataset (resumable)
+  run_checkpoint.sh        main arm, repetitions 1-50
+  run_main.sh              main arm, repetitions 51-100
   run_length.sh            sequence-length arm, repetitions 1-10
   aggregate.R              per-fit metrics -> summaries used by the paper
   reproduce_one.R          quick check: refit one dataset, compare with stored rows
@@ -34,7 +34,7 @@ realdata/                  ChIP-seq (ENCODE) and RNA-seq coverage (GTEx)
   download.sh              ENCODE alignments and annotation, md5-checked
   count_bins.py            read starts per bin
   select_units.py          exclusion mask, window selection, held-out counts
-  run_real.R               fits the ten methods to replicate 1 of every window
+  run_real.R               fits the eight methods to replicate 1 of every window
   score_real.R             held-out replicate-2 scores and chromosome bootstrap
   gtex_prep.py, gtex_run.R GTEx inputs and fits
   meta/ annot/ units/ fits/ results/ gtex/   inputs and stored outputs
@@ -80,10 +80,10 @@ pysam 0.24.1 (`pip install -r requirements.txt`).
 cd study && Rscript reproduce_one.R
 ```
 
-This regenerates one simulated dataset from its seed, fits all ten methods and
+This regenerates one simulated dataset from its seed, fits all eight methods and
 compares each RMSE with the stored row in `study/results/simulation_metrics.csv`
 (about half a minute). Another dataset can be named, e.g.
-`Rscript reproduce_one.R nb_c003_r017`. With the software above every method
+`Rscript reproduce_one.R main_c001_r001`. With the software above every method
 agrees with the stored value to a relative difference below 1e-9 (the splitting
 methods to machine precision); a different BLAS, compiler or package version shows
 up as larger differences.
@@ -99,8 +99,8 @@ exists is skipped. Times below are wall-clock on the 16-core machine.
 
 ```bash
 cd study
-bash run_checkpoint.sh         # main + NB, reps 1-50   (4,000 datasets, ~3.7 h with 12 workers)
-bash run_main.sh               # main + NB, reps 51-100 (4,000 datasets, ~3.6 h with 12 workers)
+bash run_checkpoint.sh         # main arm, reps 1-50    (3,600 datasets, ~3.3 h with 12 workers)
+bash run_main.sh               # main arm, reps 51-100  (3,600 datasets, ~3.2 h with 12 workers)
 bash run_length.sh             # length arm, reps 1-10  (600 datasets, ~20 h with 8 workers)
 Rscript aggregate.R            # summaries in results/
 ```
@@ -124,7 +124,7 @@ bash run_all.sh                # or one stage: data | fit | score | gtex
 `data` downloads the four ENCODE alignments (about 3 GB; md5 checked against the
 portal metadata in `meta/`), the ENCODE exclusion list and the UCSC hg38 gap table,
 counts read starts per bin (25 bp for CTCF, 100 bp for H3K27me3) and selects the
-windows. `fit` fits the ten methods to replicate 1 of the 400 windows (4,000 fits,
+windows. `fit` fits the eight methods to replicate 1 of the 400 windows (3,200 fits,
 about 75 min with 8 workers). `score` computes the held-out replicate-2 deviance and
 the chromosome bootstrap. `gtex` prepares and fits the 21 GTEx coverage intervals.
 

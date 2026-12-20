@@ -3,11 +3,11 @@
 # Every dataset is stored once as results/fits/<dataset_id>.rds, a list with
 #   cell          design row (arm, generator, cell, rep, seed, shape, n, C, noise, ...)
 #   data          y (counts), b (true log intensity; truth = exp(b)), eps (residual, 7 s.f.),
-#                 theta (NB size; NA for PLN)
+#                 theta (NA for PLN)
 #   rows          one row per method: status, error, rmse, mae, seconds, cpu_seconds,
 #                 sigma2_hat, converged, iterations, cap_hit, elbo, worst_relative_drop,
 #                 negative_fraction, theta, basis_K, basis_cap_flag, order
-#   curves        n x 10 matrix of fitted intensities (7 s.f.), one column per method,
+#   curves        n x 8 matrix of fitted intensities (7 s.f.), one column per method,
 #                 NA where the fit failed, timed out or was not run
 #   method_order, r_version, rng, splitsmooth (package version)
 # The dataset can also be regenerated exactly with make_dataset(cell).

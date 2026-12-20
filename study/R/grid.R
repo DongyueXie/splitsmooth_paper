@@ -1,4 +1,4 @@
-# Cells and seeds of the three simulation arms.
+# Cells and seeds of the two simulation arms.
 shapes <- c("sblocks", "cblocks", "heavi", "angles", "bursts", "spike")
 
 grid_main <- function() {        # 72 cells: shape, then C, then sigma2 (fastest)
@@ -6,13 +6,6 @@ grid_main <- function() {        # 72 cells: shape, then C, then sigma2 (fastest
                    stringsAsFactors = FALSE)[, c("shape", "C", "noise")]
   data.frame(arm = "main", generator = "PLN", cell = seq_len(nrow(g)), g, n = 1024L,
              base = 12000000, stringsAsFactors = FALSE)
-}
-
-grid_nb <- function() {          # 8 cells: shape (bursts, heavi), then C, then v (fastest)
-  g <- expand.grid(noise = c(0.1, 1), C = c(10, 1000), shape = c("bursts", "heavi"),
-                   stringsAsFactors = FALSE)[, c("shape", "C", "noise")]
-  data.frame(arm = "nb", generator = "NB", cell = seq_len(nrow(g)), g, n = 1024L,
-             base = 13000000, stringsAsFactors = FALSE)
 }
 
 grid_length <- function() {      # 60 cells: n in the listed order, then shape
@@ -24,7 +17,7 @@ grid_length <- function() {      # 60 cells: n in the listed order, then shape
 
 # Datasets of an arm for replicates reps: one row per dataset.
 datasets <- function(arm, reps) {
-  g <- switch(arm, main = grid_main(), nb = grid_nb(), length = grid_length())
+  g <- switch(arm, main = grid_main(), length = grid_length())
   d <- merge(g, data.frame(rep = reps), by = NULL)
   d$seed <- d$base + 1000*d$cell + d$rep
   d$dataset_id <- sprintf("%s_c%03d_r%03d", d$arm, d$cell, d$rep)

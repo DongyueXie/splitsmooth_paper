@@ -1,4 +1,4 @@
-# Level 2 check: regenerate one simulated dataset from its seed, fit the ten methods
+# Level 2 check: regenerate one simulated dataset from its seed, fit the eight methods
 # and compare each RMSE with the stored row in results/simulation_metrics.csv.
 # Usage (from study/): Rscript reproduce_one.R [dataset_id]   (default main_c015_r001)
 suppressMessages({ library(splitsmooth); loadNamespace("smashr"); loadNamespace("ashr"); invisible(loadNamespace("mgcv")) })
@@ -13,7 +13,8 @@ stored <- stored[stored$dataset_id == id, ]
 d <- make_dataset(cell)
 cat(sprintf("%s: %s, n = %d, C = %g, %s noise %g, seed %d\n", id, cell$shape, cell$n, cell$C,
             cell$generator, cell$noise, cell$seed))
-out <- do.call(rbind, lapply(smoother_methods(), function(m) {
+methods <- setdiff(smoother_methods(), c("split_haar_collapsed", "split_sym8_collapsed"))
+out <- do.call(rbind, lapply(methods, function(m) {
   a <- list(y = d$y, method = m)
   if (m %in% c("nb_gam", "adaptive_nb_gam")) a$seed <- cell$seed
   r <- do.call(fit_smoother, a)

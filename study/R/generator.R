@@ -50,20 +50,11 @@ true_log_signal <- function(shape, n, C, min_lambda = 0.01) {
   log(pmax(min_lambda, C*f/max(f)))
 }
 
-# NB generator: centred log-gamma residual with variance v.
-nb_theta <- function(v) exp(uniroot(function(l) trigamma(exp(l)) - v, c(-20, 20), tol = 1e-12)$root)
-
 # One dataset from a grid row (generator, shape, n, C, noise, seed).
 make_dataset <- function(cell) {
   set.seed(cell$seed, kind = "Mersenne-Twister", normal.kind = "Inversion", sample.kind = "Rejection")
   b <- true_log_signal(cell$shape, cell$n, cell$C)
-  if (cell$generator == "PLN") {
-    eps <- sqrt(cell$noise)*rnorm(cell$n)
-    theta <- NA_real_
-  } else {
-    theta <- nb_theta(cell$noise)
-    eps <- log(rgamma(cell$n, shape = theta, rate = theta)) - (digamma(theta) - log(theta))
-  }
+  eps <- sqrt(cell$noise)*rnorm(cell$n)
   y <- rpois(cell$n, exp(b + eps))
-  list(y = y, b = b, truth = exp(b), eps = eps, theta = theta, exposure = 1)
+  list(y = y, b = b, truth = exp(b), eps = eps, theta = NA_real_, exposure = 1)
 }

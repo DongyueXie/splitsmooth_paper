@@ -1,4 +1,4 @@
-# Fit all ten methods to replicate 1 of each selected ChIP-seq unit.
+# Fit all eight methods to replicate 1 of each selected ChIP-seq unit.
 # One file per unit: fits/<unit_id>.rds with the unit row, train/test counts,
 # exclusion mask, per-method rows and every fitted curve. Resumable.
 # Usage: Rscript run_real.R --marks ctcf,h3k27me3 --scale window --workers 8 --timeout 600
@@ -10,13 +10,18 @@ marks <- strsplit(opt("marks", "ctcf,h3k27me3"), ",")[[1]]
 scale <- opt("scale", "window"); workers <- as.integer(opt("workers", "8"))
 timeout <- as.numeric(opt("timeout", if (scale == "region") "3600" else "600"))
 only <- opt("units", NULL)
-methods <- smoother_methods()
+methods <- setdiff(smoother_methods(), c("split_haar_collapsed", "split_sym8_collapsed"))
 dir.create(file.path(here, "fits"), showWarnings = FALSE); log_file <- file.path(here, "fits/progress.log")
 invisible(splitsmooth:::.vst_inverse(sqrt(2^17)))
 
+is_win <- .Platform$OS.type == "windows"
 run_fit <- function(y, method, seed) {
   a <- list(y = y, method = method); if (method %in% c("nb_gam", "adaptive_nb_gam")) a$seed <- seed
   t0 <- proc.time()[["elapsed"]]
+  if (is_win) {
+    return(tryCatch(do.call(fit_smoother, a), error = function(e)
+      list(status = "error", error = conditionMessage(e), seconds = proc.time()[["elapsed"]] - t0)))
+  }
   job <- parallel::mcparallel(do.call(fit_smoother, a), silent = TRUE)
   res <- parallel::mccollect(job, wait = FALSE, timeout = timeout)
   if (is.null(res)) {
@@ -65,9 +70,10 @@ todo <- do.call(rbind, lapply(marks, function(mk) {
 if (!is.null(only)) todo <- todo[todo$unit_id %in% strsplit(only, ",")[[1]], ]
 cat(sprintf("%s start: %d %s units (%s), %d workers, timeout %gs\n", format(Sys.time()), nrow(todo), scale,
             paste(marks, collapse = ","), workers, timeout), file = log_file, append = TRUE)
-res <- unlist(parallel::mclapply(seq_len(nrow(todo)), function(i)
+worker_fn <- function(i)
   tryCatch(run_unit(todo[i, ], todo$mark[i]), error = function(e) {
-    cat(sprintf("%s FAILED %s\n", todo$unit_id[i], conditionMessage(e)), file = log_file, append = TRUE); "failed" }),
-  mc.cores = workers, mc.preschedule = FALSE))
+    cat(sprintf("%s FAILED %s\n", todo$unit_id[i], conditionMessage(e)), file = log_file, append = TRUE); "failed" })
+res <- unlist(if (is_win || workers <= 1L) lapply(seq_len(nrow(todo)), worker_fn) else
+  parallel::mclapply(seq_len(nrow(todo)), worker_fn, mc.cores = workers, mc.preschedule = FALSE))
 cat(sprintf("%s finished: %d done, %d failed\n", format(Sys.time()), sum(res == "done"), sum(res == "failed")),
     file = log_file, append = TRUE)

@@ -1,4 +1,4 @@
-# GTEx gene-coverage fits: all ten methods per gene interval (run GTEXAdipose_SRR1069097),
+# GTEx gene-coverage fits: all eight methods per gene interval (run GTEXAdipose_SRR1069097),
 # inputs and gene list fixed by gtex_prep.py before fitting. One file per gene in
 # gtex/fits/<gene>.rds (positions, counts, rows, every curve). Then figures and a table.
 # Usage: Rscript gtex_run.R [--genes EEF2,FTH1] [--workers 4] [--timeout 600]
@@ -10,11 +10,16 @@ workers <- as.integer(opt("workers", "4")); timeout <- as.numeric(opt("timeout",
 spec_txt <- paste(readLines(file.path(here, "gene_list.json"), warn = FALSE), collapse = "\n")
 genes_all <- sub("\\.csv$", "", list.files(file.path(here, "inputs"), "\\.csv$"))
 genes <- if (is.null(opt("genes", NULL))) genes_all else strsplit(opt("genes", ""), ",")[[1]]
-methods <- smoother_methods(); dir.create(file.path(here, "fits"), showWarnings = FALSE)
+methods <- setdiff(smoother_methods(), c("split_haar_collapsed", "split_sym8_collapsed")); dir.create(file.path(here, "fits"), showWarnings = FALSE)
 invisible(splitsmooth:::.vst_inverse(sqrt(2^17)))
+is_win <- .Platform$OS.type == "windows"
 run_fit <- function(y, method) {
   a <- list(y = y, method = method); if (method %in% c("nb_gam", "adaptive_nb_gam")) a$seed <- 20261206L
   t0 <- proc.time()[["elapsed"]]
+  if (is_win) {
+    return(tryCatch(do.call(fit_smoother, a), error = function(e)
+      list(status = "error", error = conditionMessage(e), seconds = proc.time()[["elapsed"]] - t0)))
+  }
   job <- parallel::mcparallel(do.call(fit_smoother, a), silent = TRUE)
   res <- parallel::mccollect(job, wait = FALSE, timeout = timeout)
   if (is.null(res)) { tools::pskill(job$pid, tools::SIGKILL); parallel::mccollect(job, wait = TRUE)
@@ -36,10 +41,11 @@ fit_gene <- function(g) {
                run = "GTEXAdipose_SRR1069097", timeout = timeout, splitsmooth = as.character(packageVersion("splitsmooth"))), f_out)
   "done"
 }
-res <- parallel::mclapply(genes, fit_gene, mc.cores = workers, mc.preschedule = FALSE)
+res <- if (is_win || workers <= 1L) lapply(genes, fit_gene) else
+  parallel::mclapply(genes, fit_gene, mc.cores = workers, mc.preschedule = FALSE)
 
 # Table: time and fitted dispersion per gene and method (no accuracy ranking).
-fits <- lapply(file.path(here, "fits", paste0(genes_all, ".rds")), function(f) if (file.exists(f)) readRDS(f))
+fits <- lapply(file.path(here, "fits", paste0(genes, ".rds")), function(f) if (file.exists(f)) readRDS(f))
 fits <- Filter(Negate(is.null), fits)
 tab <- do.call(rbind, lapply(fits, function(x) cbind(x$rows, n_observed = length(x$y), total_count = sum(x$y))))
 tab$identified <- tab$gene != "Counts"
@@ -52,9 +58,9 @@ num <- function(key, g) { blk <- regmatches(spec_txt, regexpr(sprintf('"%s": \\{
 exons <- function(g) { blk <- sub(sprintf('.*"%s": \\{', g), "", spec_txt); blk <- sub('"zoom".*', "", blk)
   e <- regmatches(blk, gregexpr("\\[\\s*(\\d+),\\s*(\\d+)\\s*\\]", blk))[[1]]
   m <- do.call(rbind, lapply(e, function(s) as.numeric(regmatches(s, gregexpr("\\d+", s))[[1]]))); m }
-five <- c("split_haar_collapsed", "split_sym8_collapsed", "smash", "vst", "adaptive_nb_gam")
-cols <- c(split_haar_split = "#1b9e77", split_haar_collapsed = "#0b6e4f", split_sym8_split = "#d95f02",
-          split_sym8_collapsed = "#a6400a", smash = "#7570b3", vst = "#e7298a", lik_exp = "#66a61e",
+five <- c("split_haar_split", "split_sym8_split", "smash", "vst", "adaptive_nb_gam")
+cols <- c(split_haar_split = "#1b9e77", split_sym8_split = "#d95f02",
+          smash = "#7570b3", vst = "#e7298a", lik_exp = "#66a61e",
           two_step = "#e6ab02", nb_gam = "#00a0c6", adaptive_nb_gam = "#222222")
 draw <- function(x, show, xlim = range(x$pos), main = x$gene) {
   ex <- exons(x$gene); sel <- x$pos >= xlim[1] & x$pos <= xlim[2]
