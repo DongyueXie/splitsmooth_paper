@@ -1,10 +1,9 @@
 #!/bin/bash
-# Download ENCODE alignments (md5-verified against portal metadata) and fixed annotation.
+# Download ENCODE replicate-1 alignments (md5-verified against portal metadata) and fixed annotation.
 set -e
 cd "$(dirname "$0")"
 mkdir -p raw annot meta
-declare -A MD5=( [ENCFF172KOJ]=3e06664bba8e7476535ce4b14c061d18 [ENCFF265ZSP]=f0b9a02cf5689afa609232f03af4473b
-                 [ENCFF652TXG]=580a63d1f6a14211f9c13d601799a7af [ENCFF508LLH]=a908bc7a94e4f6fe4d3dbb0c02578d94 )
+declare -A MD5=( [ENCFF172KOJ]=3e06664bba8e7476535ce4b14c061d18 [ENCFF652TXG]=580a63d1f6a14211f9c13d601799a7af )
 for a in "${!MD5[@]}"; do
   f=raw/$a.bam
   if [ ! -f $f ] || [ "$(md5sum $f | cut -d' ' -f1)" != "${MD5[$a]}" ]; then

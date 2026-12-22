@@ -1,8 +1,8 @@
-# Reproduction materials: Smoothing over-dispersed count data via Gaussian splitting
+# Reproduction materials: Empirical Bayes Smoothing of Count Data based on Splitting
 
 This repository contains the code and stored outputs needed to reproduce the
-numerical results in the paper "Smoothing over-dispersed count data via Gaussian
-splitting": the scripts that ran the simulation study and the sequencing-data
+numerical results in the paper "Empirical Bayes Smoothing of Count Data based on
+Splitting": the scripts that ran the simulation study and the sequencing-data
 analyses, and the stored results those scripts produced. The R package
 `splitsmooth` is maintained separately at https://github.com/DongyueXie/splitsmooth
 (a tarball of `0.1.0` is also included here).
@@ -33,10 +33,9 @@ realdata/                  ChIP-seq (ENCODE) and RNA-seq coverage (GTEx)
   run_all.sh               the full real-data pipeline, by stage
   download.sh              ENCODE alignments and annotation, md5-checked
   count_bins.py            read starts per bin
-  select_units.py          exclusion mask, window selection, held-out counts
-  run_real.R               fits the eight methods to replicate 1 of every window
-  score_real.R             held-out replicate-2 scores and chromosome bootstrap
-  gtex_prep.py, gtex_run.R GTEx inputs and fits
+  select_units.py          exclusion mask and window selection
+  run_real.R               fits the eight methods to selected ChIP-seq windows
+  gtex_prep.py, gtex_run.R GTEx inputs and fits (EEF2, FTH1, FTL)
   meta/ annot/ units/ fits/ results/ gtex/   inputs and stored outputs
 ```
 
@@ -118,33 +117,31 @@ workers on an otherwise quiet machine.
 
 ```bash
 cd realdata
-bash run_all.sh                # or one stage: data | fit | score | gtex
+bash run_all.sh                # or one stage: data | fit | gtex
 ```
 
-`data` downloads the four ENCODE alignments (about 3 GB; md5 checked against the
-portal metadata in `meta/`), the ENCODE exclusion list and the UCSC hg38 gap table,
-counts read starts per bin (25 bp for CTCF, 100 bp for H3K27me3) and selects the
-windows. `fit` fits the eight methods to replicate 1 of the 400 windows (3,200 fits,
-about 75 min with 8 workers). `score` computes the held-out replicate-2 deviance and
-the chromosome bootstrap. `gtex` prepares and fits the 21 GTEx coverage intervals.
+`data` downloads the two ENCODE replicate-1 alignments, the ENCODE exclusion
+list and the UCSC hg38 gap table, counts read starts per bin (25 bp for CTCF,
+100 bp for H3K27me3) and selects the windows. `fit` fits the eight methods to
+the two representative ChIP-seq windows used in the paper (H3K27me3 on chr19 and
+CTCF on chr3). `gtex` prepares and fits the three GTEx coverage intervals
+(`EEF2`, `FTH1`, `FTL`).
 
-The archive already contains the selected windows (`units/`), the window fits
-(`fits/`) and the GTEx fits (`gtex/fits/`), so `score` and the paper can be rerun
-without the download. To refit, delete `fits/*.rds` or `gtex/fits/*.rds` first;
-`results/*manifest.md5` record checksums of the fit files used in the paper. The
-selection also lists 100,000-bin regions (`units/*region*`); their fits are not
-part of the paper's analysis, and `run_real.R --scale region --timeout 3600` runs
-them.
+The archive already contains the two selected ChIP-seq windows (`units/`,
+`fits/`) and the three GTEx fits (`gtex/inputs/`, `gtex/fits/`), so the figures
+and tables can be regenerated without the download. To refit, delete the fit
+files first; `results/*manifest.md5` record checksums of the fit files used in
+the paper.
 
 ## Data sources
 
-ChIP-seq: ENCODE, GRCh38, ENCODE4 pipeline filtered alignments. CTCF experiment
-ENCSR000EGM (replicate 1 ENCFF172KOJ, replicate 2 ENCFF265ZSP); H3K27me3 experiment
-ENCSR000EWB (replicate 1 ENCFF652TXG, replicate 2 ENCFF508LLH). Exclusion list
-ENCFF356LFX; assembly gaps from the UCSC hg38 `gap` table. Checksums in
-`realdata/meta/download_md5.txt`.
+ChIP-seq: ENCODE, GRCh38, ENCODE4 pipeline filtered replicate-1 alignments.
+CTCF experiment ENCSR000EGM (ENCFF172KOJ); H3K27me3 experiment ENCSR000EWB
+(ENCFF652TXG). Exclusion list ENCFF356LFX; assembly gaps from the UCSC hg38
+`gap` table. Checksums in `realdata/meta/download_md5.txt`.
 
-GTEx: 21 processed base-level coverage intervals (GRCh37) from
+GTEx: three processed base-level coverage intervals (`EEF2`, `FTH1`, `FTL`,
+GRCh37) from
 https://github.com/DongyueXie/gsmash/tree/main/data/CoverageCounts at commit
 0b844a1, run column GTEXAdipose_SRR1069097. The raw files are included in
 `realdata/gtex/raw/` (checksums in `realdata/meta/gtex_md5.txt`); exon coordinates
