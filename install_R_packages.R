@@ -1,5 +1,5 @@
 # Installs the R packages used for the paper into a library and then splitsmooth
-# from the tarball in this archive (or from GitHub tag v0.1.0). CRAN packages
+# from GitHub (tag v0.1.0). CRAN packages
 # come from a dated snapshot that still supports R 4.0, except Rcpp (>= 1.1.0 is
 # required by the pinned smashr commit); smashr comes from the pinned GitHub commit.
 # Usage (from the archive root): Rscript install_R_packages.R [library_dir]
@@ -19,10 +19,6 @@ if (!requireNamespace("Rcpp", quietly = TRUE) || packageVersion("Rcpp") < "1.1.0
 if (!requireNamespace("smashr", quietly = TRUE))
   remotes::install_github("stephenslab/smashr@e06efa41a3a523833fc0ee743a34cb02da0f26a7",
                           lib = lib, upgrade = "never", dependencies = TRUE)
-if (file.exists("splitsmooth_0.1.0.tar.gz")) {
-  install.packages("splitsmooth_0.1.0.tar.gz", lib = lib, repos = NULL, type = "source")
-} else {
-  remotes::install_github("DongyueXie/splitsmooth@v0.1.0", lib = lib, upgrade = "never")
-}
+remotes::install_github("DongyueXie/splitsmooth@v0.1.0", lib = lib, upgrade = "never")
 for (p in c("splitsmooth", "smashr", "Rcpp", cran))
   cat(sprintf("%-12s %s\n", p, as.character(packageVersion(p))))

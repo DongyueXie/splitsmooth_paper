@@ -29,18 +29,15 @@ code is sourced. Run the scripts from this directory.
   plus two quick-look figures.
 * `R/load_results.R`: `load_rows()`, `load_fit(id)` and `map_fits(f)` to compute new
   metrics or plots from the stored fit files (see the header of that file).
-* `reproduce_one.R [dataset_id]`: regenerates one dataset, refits it and compares
-  with the stored rows.
+* `reproduce_one.R [dataset_id]`: regenerates one dataset, fits all eight methods,
+  and compares with `results/simulation_metrics.csv` if present locally.
 
-## Stored results
+## Generated outputs
 
-`results/` holds the summaries used by the paper and the per-fit table
-`simulation_metrics.csv`. The per-dataset fit files (`results/fits/*.rds`, about
-2 GB: counts, true log intensity, per-method rows and every fitted curve to 7
-significant figures) are not included; `run.R` regenerates them, and
-`results/fits_manifest.csv` lists the original files with their sizes and md5 sums
-(fit files store run times, so a rerun gives different checksums even when every
-fitted value agrees).
+Running `run.R` writes per-dataset fit files to `results/fits/<dataset_id>.rds`
+(about 2 GB for the full study), and `aggregate.R` builds the summary CSVs in
+`results/`. Generated files in `results/` are gitignored and not committed to
+the repository.
 
 Per-fit times in the main arm were measured with 12 fits in parallel; the
 timing comparison reported in the paper uses the length arm, run with 8 workers on

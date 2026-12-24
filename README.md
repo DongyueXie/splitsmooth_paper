@@ -1,15 +1,16 @@
 # Reproduction materials: Empirical Bayes Smoothing of Count Data based on Splitting
 
-This repository contains the code and stored outputs needed to reproduce the
-numerical results in the paper "Empirical Bayes Smoothing of Count Data based on
-Splitting": the scripts that ran the simulation study and the sequencing-data
-analyses, and the stored results those scripts produced. The R package
-`splitsmooth` is maintained separately at https://github.com/DongyueXie/splitsmooth
-(a tarball of `0.1.0` is also included here).
+This repository contains the code and small preprocessed inputs/metadata needed
+to reproduce the numerical results in the paper "Empirical Bayes Smoothing of
+Count Data based on Splitting": the scripts that run the simulation study and
+the sequencing-data analyses. Generated result files (`study/results/`,
+`realdata/fits/`, `realdata/gtex/fits/`) are not committed and are created when
+the scripts are run. The R package `splitsmooth` is maintained separately at
+https://github.com/DongyueXie/splitsmooth.
 
-There are two main ways to reproduce the results: a quick installation check that
-refits one simulated dataset against the stored results, or a full rerun of the
-simulation study and real-data pipelines from scratch.
+There are two main ways to use this repository: a quick installation check that
+fits one simulated dataset, or a full rerun of the simulation study and
+real-data pipelines from scratch.
 
 ## Contents
 
@@ -17,7 +18,6 @@ simulation study and real-data pipelines from scratch.
 README.md                  this file
 install_R_packages.R       installs the R packages used (see "Software")
 requirements.txt           Python packages for the ChIP-seq preprocessing
-splitsmooth_0.1.0.tar.gz   built R package tarball (source at github.com/DongyueXie/splitsmooth, tag v0.1.0)
 study/                     simulation study
   R/generator.R            test signals and the Poisson-lognormal generator
   R/grid.R                 the two arms (main, sequence length) and seeds
@@ -26,9 +26,8 @@ study/                     simulation study
   run_checkpoint.sh        main arm, repetitions 1-50
   run_main.sh              main arm, repetitions 51-100
   run_length.sh            sequence-length arm, repetitions 1-10
-  aggregate.R              per-fit metrics -> summaries used by the paper
-  reproduce_one.R          quick check: refit one dataset, compare with stored rows
-  results/                 stored summaries (see "Stored results")
+  aggregate.R              per-fit metrics -> summaries in study/results/
+  reproduce_one.R          quick check: fit one regenerated dataset
 realdata/                  ChIP-seq (ENCODE) and RNA-seq coverage (GTEx)
   run_all.sh               the full real-data pipeline, by stage
   download.sh              ENCODE alignments and annotation, md5-checked
@@ -36,7 +35,7 @@ realdata/                  ChIP-seq (ENCODE) and RNA-seq coverage (GTEx)
   select_units.py          exclusion mask and window selection
   run_real.R               fits the eight methods to selected ChIP-seq windows
   gtex_prep.py, gtex_run.R GTEx inputs and fits (EEF2, FTH1, FTL)
-  meta/ annot/ units/ fits/ results/ gtex/   inputs and stored outputs
+  meta/ annot/ units/ gtex/   small preprocessed inputs and metadata
 ```
 
 ## Software
@@ -46,7 +45,7 @@ these packages:
 
 | package   | version | source |
 |-----------|---------|--------|
-| splitsmooth | 0.1.0 | github.com/DongyueXie/splitsmooth (tag v0.1.0; tarball included) |
+| splitsmooth | 0.1.0 | github.com/DongyueXie/splitsmooth (tag v0.1.0) |
 | smashr    | 1.3-12  | github.com/stephenslab/smashr, commit e06efa41a3a523833fc0ee743a34cb02da0f26a7 |
 | ashr      | 2.2-69  | CRAN build |
 | mixsqp    | 0.3-54  | CRAN |
@@ -57,8 +56,8 @@ these packages:
 
 `install_R_packages.R` installs the CRAN dependencies (with `Rcpp >= 1.1` from
 current CRAN, as required by the pinned `smashr` commit), `smashr` from the pinned
-commit, and `splitsmooth` from the included tarball (or
-`remotes::install_github("DongyueXie/splitsmooth@v0.1.0")`):
+commit, and `splitsmooth` from GitHub
+(`remotes::install_github("DongyueXie/splitsmooth@v0.1.0")`):
 
 ```bash
 Rscript install_R_packages.R ~/R/splitsmooth-lib
@@ -79,13 +78,10 @@ pysam 0.24.1 (`pip install -r requirements.txt`).
 cd study && Rscript reproduce_one.R
 ```
 
-This regenerates one simulated dataset from its seed, fits all eight methods and
-compares each RMSE with the stored row in `study/results/simulation_metrics.csv`
+This regenerates one simulated dataset from its seed and fits all eight methods
 (about half a minute). Another dataset can be named, e.g.
-`Rscript reproduce_one.R main_c001_r001`. With the software above every method
-agrees with the stored value to a relative difference below 1e-9 (the splitting
-methods to machine precision); a different BLAS, compiler or package version shows
-up as larger differences.
+`Rscript reproduce_one.R main_c001_r001`. If `study/results/simulation_metrics.csv`
+is present locally, it also compares each RMSE with the stored row.
 
 ## Rerun everything
 
@@ -127,11 +123,11 @@ the two representative ChIP-seq windows used in the paper (H3K27me3 on chr19 and
 CTCF on chr3). `gtex` prepares and fits the three GTEx coverage intervals
 (`EEF2`, `FTH1`, `FTL`).
 
-The archive already contains the two selected ChIP-seq windows (`units/`,
-`fits/`) and the three GTEx fits (`gtex/inputs/`, `gtex/fits/`), so the figures
-and tables can be regenerated without the download. To refit, delete the fit
-files first; `results/*manifest.md5` record checksums of the fit files used in
-the paper.
+The repository includes the small preprocessed inputs for the two selected
+ChIP-seq windows (`units/`) and the three GTEx intervals (`gtex/raw/`,
+`gtex/inputs/`), so `bash run_all.sh fit` and `bash run_all.sh gtex` can be run
+directly without downloading the ENCODE BAM alignments. Running `fit` and `gtex`
+writes the `.rds` fit files into `realdata/fits/` and `realdata/gtex/fits/`.
 
 ## Data sources
 
