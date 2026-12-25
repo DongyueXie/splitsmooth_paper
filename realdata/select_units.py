@@ -15,7 +15,9 @@ import sys, json, gzip, hashlib, os
 import numpy as np
 
 mark, bin_bp = sys.argv[1], int(sys.argv[2])
-c1, c2 = np.load(f"counts/{mark}_rep1.npz"), np.load(f"counts/{mark}_rep2.npz")
+c1 = np.load(f"counts/{mark}_rep1.npz")
+rep2_path = f"counts/{mark}_rep2.npz"
+c2 = np.load(rep2_path) if os.path.exists(rep2_path) else None
 meta = json.load(open(f"counts/{mark}_rep1.json"))
 autos = [f"chr{i}" for i in range(1, 23)]
 nb = {ch: meta["chrom_lengths"][ch] // bin_bp for ch in autos}   # complete bins only
@@ -56,18 +58,23 @@ for r in reg[:10]: units.append(dict(r, scale="region", stratum="uniform"))
 
 used = {ch: np.zeros(len(c1[ch]), dtype=bool) for ch in autos}
 for u in units: used[u["chrom"]][u["start_bin"]:u["end_bin"]] = True
-expo = {}
-for rep, c in (("rep1", c1), ("rep2", c2)):
-    expo[rep] = int(sum(c[ch][:nb[ch]][~excl[ch][:nb[ch]] & ~used[ch][:nb[ch]]].sum() for ch in autos))
+expo = {"rep1": int(sum(c1[ch][:nb[ch]][~excl[ch][:nb[ch]] & ~used[ch][:nb[ch]]].sum() for ch in autos))}
+if c2 is not None:
+    expo["rep2"] = int(sum(c2[ch][:nb[ch]][~excl[ch][:nb[ch]] & ~used[ch][:nb[ch]]].sum() for ch in autos))
 
 os.makedirs(f"units/{mark}", exist_ok=True)
 for i, u in enumerate(units):
     u["unit_id"] = f"{mark}_{u['scale']}_{u['stratum']}_{u['chrom']}_{u['start_bp']}"
     ch, b0, b1 = u["chrom"], u["start_bin"], u["end_bin"]
     with gzip.open(f"units/{mark}/{u['unit_id']}.csv.gz", "wt") as h:
-        h.write("y_train,y_test,excluded\n")
-        for a, b, x in zip(c1[ch][b0:b1], c2[ch][b0:b1], excl[ch][b0:b1]):
-            h.write(f"{a},{b},{int(x)}\n")
+        if c2 is not None:
+            h.write("y_train,y_test,excluded\n")
+            for a, b, x in zip(c1[ch][b0:b1], c2[ch][b0:b1], excl[ch][b0:b1]):
+                h.write(f"{a},{b},{int(x)}\n")
+        else:
+            h.write("y_train,excluded\n")
+            for a, x in zip(c1[ch][b0:b1], excl[ch][b0:b1]):
+                h.write(f"{a},{int(x)}\n")
 keys = ["unit_id", "scale", "stratum", "chrom", "start_bin", "end_bin", "start_bp", "end_bp", "hash",
         "excluded_bins", "train_total"]
 with open(f"units/{mark}_units.csv", "w") as h:
