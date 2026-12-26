@@ -36,9 +36,4 @@ code is sourced. Run the scripts from this directory.
 
 Running `run.R` writes per-dataset fit files to `results/fits/<dataset_id>.rds`
 (about 2 GB for the full study), and `aggregate.R` builds the summary CSVs in
-`results/`. Generated files in `results/` are gitignored and not committed to
-the repository.
-
-Per-fit times in the main arm were measured with 12 fits in parallel; the
-timing comparison reported in the paper uses the length arm, run with 8 workers on
-an otherwise idle machine.
+`results/`.
